@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Store - Download Free Apps</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ===== CSS STARTS HERE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f0f2f5;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 12px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-bar i {
+            font-size: 28px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .logo h1 {
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .search-box {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 25px;
+            padding: 8px 15px;
+            max-width: 500px;
+            margin-left: auto;
+        }
+
+        .search-box i {
+            color: #667eea;
+            margin-right: 10px;
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            padding: 5px 0;
+        }
+
+        /* Side Menu */
+        .side-menu {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 280px;
+            height: 100%;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+            transition: 0.3s ease;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .side-menu.active {
+            left: 0;
+        }
+
+        .close-btn {
+            font-size: 32px;
+            cursor: pointer;
+            float: right;
+            color: #667eea;
+        }
+
+        .menu-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .menu-logo img {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .menu-logo h2 {
+            color: #667eea;
+            font-size: 20px;
+        }
+
+        .side-menu ul {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .side-menu ul li {
+            padding: 15px 10px;
+            margin: 5px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .side-menu ul li:hover {
+            background: #f0f2f5;
+        }
+
+        .side-menu ul li i {
+            width: 20px;
+            color: #667eea;
+        }
+
+        .menu-footer {
+            position: absolute;
+            bottom: 30px;
+            color: #999;
+            font-size: 12px;
+        }
+
+        /* Maintenance Alert */
+        .update-alert {
+            background: #ff6b6b;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            animation: slideDown 0.5s ease;
+        }
+
+        .update-alert.hidden {
+            display: none;
+        }
+
+        .alert-content i {
+            font-size: 30px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        /* ===== NEW: SETUP VIDEO SECTION ===== */
+        .setup-video-section {
+            max-width: 1200px;
+            margin: 20px auto 0;
+            padding: 0 15px;
+        }
+
+        .setup-video-section .video-container {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .setup-video-section .video-container .video-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .setup-video-section .video-container .video-label i {
+            color: #ff0000;
+            font-size: 20px;
+        }
+
+        .setup-video-section .video-container .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .setup-video-section .video-container .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .setup-video-section .video-container .no-video {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .setup-video-section .video-container .no-video i {
+            font-size: 50px;
+            display: block;
+            margin-bottom: 10px;
+            color: #ccc;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .category-section {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+
+        .category-list {
+            display: flex;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .category-list span {
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 14px;
+            color: #666;
+            user-select: none;
+        }
+
+        .category-list span:hover {
+            background: #f0f2f5;
+        }
+
+        .category-list span.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        /* App Grid */
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .app-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .app-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .app-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 15px;
+            object-fit: cover;
+            margin-bottom: 10px;
+            border: 2px solid #f0f2f5;
+        }
+
+        .app-card h3 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .app-card .category {
+            display: inline-block;
+            background: #f0f2f5;
+            padding: 3px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .app-card .description {
+            color: #666;
+            font-size: 14px;
+            margin: 10px 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .app-card .version {
+            color: #999;
+            font-size: 12px;
+        }
+
+        .app-card .download-count {
+            font-size: 12px;
+            color: #667eea;
+            margin: 5px 0;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .download-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            display: none;
+            z-index: 2000;
+            animation: slideUp 0.3s ease;
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { transform: translate(-50%, 100%); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
+        }
+
+        .loading-spinner {
+            text-align: center;
+            padding: 50px;
+            color: #667eea;
+        }
+
+        .loading-spinner i {
+            font-size: 40px;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .empty-state i {
+            font-size: 50px;
+            color: #ccc;
+        }
+
+        .empty-state p {
+            color: #999;
+            margin-top: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .app-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .search-box {
+                max-width: 200px;
+            }
+            .logo h1 {
+                font-size: 18px;
+            }
+            .setup-video-section .video-container .video-wrapper {
+                padding-bottom: 56.25%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .app-grid {
+                grid-template-columns: 1fr;
+            }
+            .header-container {
+                flex-wrap: wrap;
+            }
+            .search-box {
+                order: 3;
+                max-width: 100%;
+                flex: 1 1 100%;
+                margin-top: 10px;
+            }
+            .setup-video-section .video-container {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="header-container">
+            <div class="menu-bar">
+                <i class="fas fa-bars" id="menuIcon"></i>
+            </div>
+            <div class="logo">
+                <img src="https://via.placeholder.com/40" alt="Logo" id="logoImg">
+                <h1 id="siteName">App Store</h1>
+            </div>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search apps...">
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== SIDE MENU ===== -->
+    <div id="sideMenu" class="side-menu">
+        <div class="close-btn" id="closeMenu">&times;</div>
+        <div class="menu-logo">
+            <img src="https://via.placeholder.com/50" alt="Logo" id="menuLogo">
+            <h2 id="menuSiteName">App Store</h2>
+        </div>
+        <ul>
+            <li><i class="fas fa-home"></i> Home</li>
+            <li><i class="fas fa-fire"></i> Trending</li>
+            <li><i class="fas fa-download"></i> My Downloads</li>
+            <li><i class="fas fa-cog"></i> Settings</li>
+        </ul>
+        <div class="menu-footer">
+            <p>Version 1.0.0</p>
+        </div>
+    </div>
+
+    <!-- ===== MAINTENANCE ALERT ===== -->
+    <div id="updateAlert" class="update-alert hidden">
+        <div class="alert-content">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h3 id="maintenanceTitle">Website Under Maintenance</h3>
+            <p id="maintenanceMessage">We are updating our store. Please check back later!</p>
+        </div>
+    </div>
+
+    <!-- ===== NEW: SETUP VIDEO SECTION (TOP PAR) ===== -->
+    <div class="setup-video-section" id="setupVideoSection">
+        <div class="video-container" id="videoContainer">
+            <div class="video-label">
+                <i class="fas fa-play-circle"></i>
+                <span>📺 Setup Guide Video</span>
+            </div>
+            <div id="videoContent">
+                <div class="no-video" id="noVideo">
+                    <i class="fas fa-video"></i>
+                    <p>No setup video available</p>
+                </div>
+                <div class="video-wrapper" id="videoWrapper" style="display: none;">
+                    <iframe id="setupVideoFrame" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CATEGORIES ===== -->
+    <main>
+        <div class="category-section">
+            <div class="category-list" id="categoryList">
+                <span class="active" data-category="all">All</span>
+                <span data-category="Games">Games</span>
+                <span data-category="Productivity">Productivity</span>
+                <span data-category="Social">Social</span>
+                <span data-category="Education">Education</span>
+                <span data-category="Other">Other</span>
+            </div>
+        </div>
+
+        <!-- ===== APP GRID ===== -->
+        <div class="app-grid" id="appGrid">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Loading apps...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== TOAST ===== -->
+    <div id="toast" class="toast">
+        <span id="toastMessage"></span>
+    </div>
+
+    <!-- ===== FIREBASE + JAVASCRIPT ===== -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    
+    <script>
+        // ===== FIREBASE CONFIG =====
+        const firebaseConfig = {
+            apiKey: "AIzaSyAT9NJEg2gBHmEUwuvuIH6P9-4Ybq1cLFU",
+            authDomain: "spin-431e5.firebaseapp.com",
+            databaseURL: "https://spin-431e5-default-rtdb.firebaseio.com",
+            projectId: "spin-431e5",
+            storageBucket: "spin-431e5.firebasestorage.app",
+            messagingSenderId: "211670464042",
+            appId: "1:211670464042:android:093fb583a725f96c78b553"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        // ===== VARIABLES =====
+        let allApps = [];
+        let currentUser = null;
+        let currentCategory = 'all';
+
+        // ===== DOM ELEMENTS =====
+        const appGrid = document.getElementById('appGrid');
+        const searchInput = document.getElementById('searchInput');
+        const menuIcon = document.getElementById('menuIcon');
+        const closeMenu = document.getElementById('closeMenu');
+        const sideMenu = document.getElementById('sideMenu');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        const updateAlert = document.getElementById('updateAlert');
+        const maintenanceMessage = document.getElementById('maintenanceMessage');
+        const categoryList = document.getElementById('categoryList');
+        const logoImg = document.getElementById('logoImg');
+        const menuLogo = document.getElementById('menuLogo');
+        const siteName = document.getElementById('siteName');
+        const menuSiteName = document.getElementById('menuSiteName');
+        const setupVideoFrame = document.getElementById('setupVideoFrame');
+        const videoWrapper = document.getElementById('videoWrapper');
+        const noVideo = document.getElementById('noVideo');
+
+        // ===== LOAD APPS =====
+        function loadApps() {
+            const appsRef = db.ref('apps');
+            appsRef.on('value', (snapshot) => {
+                const data = snapshot.val();
+                allApps = [];
+                if (data) {
+                    Object.keys(data).forEach((key) => {
+                        allApps.push({ id: key, ...data[key] });
+                    });
+                }
+                allApps.sort((a, b) => (b.downloads || 0) - (a.downloads || 0));
+                filterAndDisplayApps();
+            });
+        }
+
+        function filterAndDisplayApps() {
+            let filtered = allApps;
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(app => app.category === currentCategory);
+            }
+            const searchTerm = searchInput.value.toLowerCase();
+            if (searchTerm) {
+                filtered = filtered.filter(app => 
+                    app.name.toLowerCase().includes(searchTerm) ||
+                    (app.category && app.category.toLowerCase().includes(searchTerm))
+                );
+            }
+            displayApps(filtered);
+        }
+
+        function displayApps(apps) {
+            if (apps.length === 0) {
+                appGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-mobile-alt"></i>
+                        <p>No apps available</p>
+                    </div>
+                `;
+                return;
+            }
+            appGrid.innerHTML = apps.map(app => `
+                <div class="app-card" data-id="${app.id}">
+                    <img src="${app.logo || 'https://via.placeholder.com/80'}" 
+                         alt="${app.name}" 
+                         class="app-icon" 
+                         onerror="this.src='https://via.placeholder.com/80'">
+                    <h3>${app.name}</h3>
+                    <span class="category">${app.category || 'Other'}</span>
+                    <p class="description">${app.description || 'No description'}</p>
+                    <p class="version">Version: ${app.version || '1.0.0'}</p>
+                    <p class="download-count"><i class="fas fa-download"></i> ${app.downloads || 0} downloads</p>
+                    <button class="download-btn" onclick="downloadApp('${app.id}', '${app.apkUrl || ''}')">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // ===== DOWNLOAD APP =====
+        function downloadApp(appId, apkUrl) {
+            if (!apkUrl) {
+                showToast('Download link not available');
+                return;
+            }
+            const appRef = db.ref(`apps/${appId}`);
+            appRef.once('value', (snapshot) => {
+                const data = snapshot.val();
+                const downloads = (data.downloads || 0) + 1;
+                appRef.update({ downloads: downloads });
+            });
+            window.open(apkUrl, '_blank');
+            showToast('Download started! 🎉');
+        }
+
+        // ===== SEARCH =====
+        searchInput.addEventListener('input', filterAndDisplayApps);
+
+        // ===== CATEGORY FILTER =====
+        categoryList.addEventListener('click', function(e) {
+            if (e.target.tagName === 'SPAN') {
+                document.querySelectorAll('.category-list span').forEach(c => c.classList.remove('active'));
+                e.target.classList.add('active');
+                currentCategory = e.target.dataset.category;
+                filterAndDisplayApps();
+            }
+        });
+
+        // ===== SIDE MENU =====
+        menuIcon.addEventListener('click', () => sideMenu.classList.add('active'));
+        closeMenu.addEventListener('click', () => sideMenu.classList.remove('active'));
+        document.addEventListener('click', (e) => {
+            if (!sideMenu.contains(e.target) && e.target !== menuIcon) {
+                sideMenu.classList.remove('active');
+            }
+        });
+
+        // ===== TOAST =====
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // ===== CHECK MAINTENANCE =====
+        function checkMaintenance() {
+            db.ref('settings/maintenance').on('value', (snapshot) => {
+                const data = snapshot.val();
+                if (data && data.active) {
+                    updateAlert.classList.remove('hidden');
+                    if (data.message) {
+                        maintenanceMessage.textContent = data.message;
+                    }
+                } else {
+                    updateAlert.classList.add('hidden');
+                }
+            });
+        }
+
+        // ===== LOAD SITE SETTINGS =====
+        function loadSiteSettings() {
+            db.ref('settings/site').on('value', (snapshot) => {
+                const data = snapshot.val();
+                if (data) {
+                    if (data.name) {
+                        siteName.textContent = data.name;
+                        menuSiteName.textContent = data.name;
+                    }
+                    if (data.logo) {
+                        logoImg.src = data.logo;
+                        menuLogo.src = data.logo;
+                    }
+                }
+            });
+        }
+
+        // ===== NEW: LOAD SETUP VIDEO =====
+        function loadSetupVideo() {
+            db.ref('settings/video').on('value', (snapshot) => {
+                const videoUrl = snapshot.val();
+                if (videoUrl) {
+                    // YouTube embed URL convert
+                    const embedUrl = getYouTubeEmbedUrl(videoUrl);
+                    if (embedUrl) {
+                        setupVideoFrame.src = embedUrl;
+                        videoWrapper.style.display = 'block';
+                        noVideo.style.display = 'none';
+                    } else {
+                        videoWrapper.style.display = 'none';
+                        noVideo.style.display = 'block';
+                        noVideo.innerHTML = '<i class="fas fa-exclamation-triangle" style="color:#e74c3c;"></i><p>Invalid video link</p>';
+                    }
+                } else {
+                    videoWrapper.style.display = 'none';
+                    noVideo.style.display = 'block';
+                    noVideo.innerHTML = '<i class="fas fa-video"></i><p>No setup video available</p>';
+                }
+            });
+        }
+
+        function getYouTubeEmbedUrl(url) {
+            if (!url) return null;
+            const patterns = [
+                /(?:youtube\.com\/watch\?v=)([\w-]+)/,
+                /(?:youtu\.be\/)([\w-]+)/,
+                /(?:youtube\.com\/embed\/)([\w-]+)/,
+                /(?:youtube\.com\/shorts\/)([\w-]+)/
+            ];
+            for (let pattern of patterns) {
+                const match = url.match(pattern);
+                if (match) {
+                    return `https://www.youtube.com/embed/${match[1]}`;
+                }
+            }
+            return null;
+        }
+
+        // ===== TRACK USER =====
+        function trackUser() {
+            const userRef = db.ref('users').push();
+            currentUser = userRef.key;
+            userRef.set({
+                firstVisit: Date.now(),
+                lastActive: Date.now(),
+                userAgent: navigator.userAgent
+            });
+            setInterval(() => {
+                if (currentUser) {
+                    db.ref(`users/${currentUser}/lastActive`).set(Date.now());
+                }
+            }, 60000);
+            db.ref('analytics/views').transaction((current) => {
+                return (current || 0) + 1;
+            });
+        }
+
+        // ===== INIT =====
+        function init() {
+            loadApps();
+            checkMaintenance();
+            loadSiteSettings();
+            loadSetupVideo(); // NEW
+            trackUser();
+        }
+
+        init();
+    </script>
+</body>
+</html>
